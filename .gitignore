@@ -1,0 +1,7 @@
+# Banco de dados gerado automaticamente
+produtos.db
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

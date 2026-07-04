@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<div class="barra">
+  <form class="busca" method="get" action="{{ url_for('index') }}">
+    <input type="text" name="busca" placeholder="Buscar produto pelo nome..." value="{{ busca }}">
+    <button type="submit" class="btn btn-cinza">Buscar</button>
+  </form>
+  <a class="btn btn-azul" href="{{ url_for('novo') }}">+ Novo Produto</a>
+</div>
+
+{% if produtos %}
+<table class="tabela">
+  <thead>
+    <tr>
+      <th>#</th><th>Nome</th><th>Categoria</th>
+      <th class="dir">Preço (R$)</th><th class="dir">Estoque</th><th class="centro">Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in produtos %}
+    <tr>
+      <td>{{ p['id'] }}</td>
+      <td>{{ p['nome'] }}</td>
+      <td><span class="tag">{{ p['categoria'] }}</span></td>
+      <td class="dir">{{ '%.2f'|format(p['preco']) }}</td>
+      <td class="dir">{{ p['estoque'] }}</td>
+      <td class="centro acoes">
+        <a class="btn btn-mini btn-verde" href="{{ url_for('editar', id=p['id']) }}">Editar</a>
+        <form method="post" action="{{ url_for('excluir', id=p['id']) }}" onsubmit="return confirm('Confirma a exclusão do produto?');">
+          <button type="submit" class="btn btn-mini btn-vermelho">Excluir</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p class="total">Valor total em estoque: <strong>R$ {{ '%.2f'|format(total) }}</strong> &nbsp;|&nbsp; {{ produtos|length }} produto(s)</p>
+{% else %}
+<div class="vazio">Nenhum produto cadastrado. Clique em <strong>+ Novo Produto</strong> para começar.</div>
+{% endif %}
+{% endblock %}
